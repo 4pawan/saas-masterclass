@@ -1,0 +1,35 @@
+# GetContentByGuid.graphql
+
+query GetContentByGuid($guid: String) {
+  _Content(where: { _metadata: { key: { eq: $guid } } }) {
+    items {
+      _metadata {
+        key
+        locale
+        fallbackForLocale
+        version
+        displayName
+        published
+        status
+        changeset
+        created
+        lastModified
+        sortOrder
+        variation
+      }
+    }
+  }
+}
+
+query GetStartPageTest {
+  StartPage {
+    item {
+      _itemMetadata {
+        key
+        displayName
+        lastModified
+        type
+      }
+    }
+  }
+}
