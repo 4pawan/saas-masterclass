@@ -33,7 +33,7 @@ const optimizelyFetch = async <Response, Variables = object>({
   const configHeaders = headers ?? {}
 
   if (preview) {
-    configHeaders.Authorization = `Basic ${process.env.OPTIMIZELY_PREVIEW_SECRET}`
+    //configHeaders.Authorization = `Basic ${process.env.OPTIMIZELY_PREVIEW_SECRET}`
     cache = 'no-store'
   }
   const cacheTags = ['optimizely-content']

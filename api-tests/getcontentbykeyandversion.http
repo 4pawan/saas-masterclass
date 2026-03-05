@@ -1,0 +1,10 @@
+POST https://cg.optimizely.com/content/v2?auth=xxxxxxxxxxx
+Content-Type: application/json
+
+{
+  "query": "query GetContentByKeyAndVersion($key: String, $ver: String) { _Content(where: {_metadata: {key: {eq: $key}, version: {eq: $ver}}}) { items { __typename _metadata { displayName version key } } } }",
+  "variables": {
+    "key": "xxxxxxxxxxxxxx",
+    "ver": "166"
+  }
+}

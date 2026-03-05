@@ -11,7 +11,9 @@ export async function GET(request: NextRequest) {
   const key = searchParams.get('key')
   const ver = searchParams.get('ver')
   const loc = searchParams.get('loc')
+  const ctx = searchParams.get('ctx')
 
+  //console.log('oldUrl', request.url)
   if (!ver || !token || !key) {
     return notFound()
   }
@@ -20,17 +22,19 @@ export async function GET(request: NextRequest) {
     { key, ver },
     { preview: true }
   )
-
+  console.log('GetContentByKeyAndVersion', response)
   if (response.errors) {
     const errorsMessage = response.errors
       .map((error) => error.message)
       .join(', ')
 
+    console.log('error........', response.errors)
     return new NextResponse(errorsMessage, { status: 401 })
   }
 
   const content = response.data?._Content?.items?.[0]
   if (!content) {
+    console.log('noContent.....', content)
     return new NextResponse('Bad Request', { status: 400 })
   }
   ;(await draftMode()).enable()
@@ -54,6 +58,6 @@ export async function GET(request: NextRequest) {
     )
     newUrl = `/${loc}/draft/${ver}/${hierarchicalUrlWithoutLocale}`
   }
-
+  console.log('newUrl', newUrl)
   redirect(`${newUrl}`)
 }
